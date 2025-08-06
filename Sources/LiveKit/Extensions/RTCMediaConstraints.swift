@@ -19,8 +19,9 @@ import Foundation
 internal import LiveKitWebRTC
 
 extension LKRTCMediaConstraints {
+    //IMPORTANT-CHANGED-VIKAS
     static let defaultPCConstraints = LKRTCMediaConstraints(
         mandatoryConstraints: nil,
-        optionalConstraints: ["DtlsSrtpKeyAgreement": kLKRTCMediaConstraintsValueTrue]
+        optionalConstraints: ["DtlsSrtpKeyAgreement": kRTCMediaConstraintsValueTrue]
     )
 }

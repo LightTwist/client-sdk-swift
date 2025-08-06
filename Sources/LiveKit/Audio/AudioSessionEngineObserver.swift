@@ -89,6 +89,10 @@ public class AudioSessionEngineObserver: AudioEngineObserver, Loggable, @uncheck
         let session = LKRTCAudioSession.sharedInstance()
 
         session.lockForConfiguration()
+        
+        
+        print("🎧 [LiveKit] Current route - inputs: \(session.currentRoute.inputs)")
+        
         defer {
             session.unlockForConfiguration()
             log("AudioSession activationCount: \(session.activationCount), webRTCSessionCount: \(session.webRTCSessionCount)")
@@ -144,6 +148,83 @@ public class AudioSessionEngineObserver: AudioEngineObserver, Loggable, @uncheck
         }
 
         return nextResult ?? 0
+    }
+
+    @objc private func handleRouteChange(_ notification: Notification) {
+        print("🎧 [LiveKit] Audio route change notification")
+        print("🎧 [LiveKit] Call stack:\n\(Thread.callStackSymbols.joined(separator: "\n"))")
+        
+        let audioSession = AVAudioSession.sharedInstance()
+        print("🎧 [LiveKit] Current route - inputs: \(audioSession.currentRoute.inputs)")
+        print("🎧 [LiveKit] Current route - outputs: \(audioSession.currentRoute.outputs)")
+        print("🎧 [LiveKit] Available inputs: \(audioSession.availableInputs ?? [])")
+        print("🎧 [LiveKit] Current category: \(audioSession.category), mode: \(audioSession.mode)")
+        
+        // Log all audio session properties
+        print("🎧 [LiveKit] Sample rate: \(audioSession.sampleRate)")
+        print("🎧 [LiveKit] I/O buffer duration: \(audioSession.ioBufferDuration)")
+        print("🎧 [LiveKit] Input latency: \(audioSession.inputLatency)")
+        print("🎧 [LiveKit] Output latency: \(audioSession.outputLatency)")
+        print("🎧 [LiveKit] Input number of channels: \(audioSession.inputNumberOfChannels)")
+        print("🎧 [LiveKit] Output number of channels: \(audioSession.outputNumberOfChannels)")
+    }
+
+    private func describeRouteChangeReason(_ reason: AVAudioSession.RouteChangeReason) -> String {
+        switch reason {
+        case .unknown:
+            return "Unknown"
+        case .newDeviceAvailable:
+            return "New Device Available"
+        case .oldDeviceUnavailable:
+            return "Old Device Unavailable"
+        case .categoryChange:
+            return "Category Change"
+        case .override:
+            return "Override"
+        case .wakeFromSleep:
+            return "Wake From Sleep"
+        case .noSuitableRouteForCategory:
+            return "No Suitable Route For Category"
+        case .routeConfigurationChange:
+            return "Route Configuration Change"
+        @unknown default:
+            return "Unknown (\(reason.rawValue))"
+        }
+    }
+
+    @objc private func handleInterruption(_ notification: Notification) {
+        print("🎧 [LiveKit] Audio session interruption")
+        print("🎧 [LiveKit] Call stack:\n\(Thread.callStackSymbols.joined(separator: "\n"))")
+        
+        let audioSession = AVAudioSession.sharedInstance()
+        print("🎧 [LiveKit] Current route - inputs: \(audioSession.currentRoute.inputs)")
+        print("🎧 [LiveKit] Available inputs: \(audioSession.availableInputs ?? [])")
+    }
+
+    private func describeInterruptionOptions(_ options: AVAudioSession.InterruptionOptions) -> String {
+        var descriptions: [String] = []
+        if options.contains(.shouldResume) {
+            descriptions.append("Should Resume")
+        }
+        return descriptions.isEmpty ? "None" : descriptions.joined(separator: ", ")
+    }
+
+    @objc private func handleMediaServicesWereLost(_ notification: Notification) {
+        print("🎧 [LiveKit] ⚠️ Media services were lost!")
+        print("🎧 [LiveKit] Call stack:\n\(Thread.callStackSymbols.joined(separator: "\n"))")
+        
+        let audioSession = AVAudioSession.sharedInstance()
+        print("🎧 [LiveKit] Current route - inputs: \(audioSession.currentRoute.inputs)")
+        print("🎧 [LiveKit] Available inputs: \(audioSession.availableInputs ?? [])")
+    }
+
+    @objc private func handleMediaServicesWereReset(_ notification: Notification) {
+        print("🎧 [LiveKit] Media services were reset")
+        print("🎧 [LiveKit] Call stack:\n\(Thread.callStackSymbols.joined(separator: "\n"))")
+        
+        let audioSession = AVAudioSession.sharedInstance()
+        print("🎧 [LiveKit] Current route - inputs: \(audioSession.currentRoute.inputs)")
+        print("🎧 [LiveKit] Available inputs: \(audioSession.availableInputs ?? [])")
     }
 }
 

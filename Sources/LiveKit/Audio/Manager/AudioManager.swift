@@ -193,7 +193,10 @@ public class AudioManager: Loggable {
             #if os(macOS)
             AudioDevice(ioDevice: RTC.audioDeviceModule.inputDevice)
             #else
-            AudioDevice(ioDevice: LKRTCIODevice.defaultDevice(with: .input))
+            let session = LKRTCAudioSession.sharedInstance()
+            print("🎧 [LiveKit] public var inputDevice: AudioDevice Current route - inputs: \(session.currentRoute.inputs)")
+            
+            return AudioDevice(ioDevice: LKRTCIODevice.defaultDevice(with: .input))
             #endif
         }
         set {

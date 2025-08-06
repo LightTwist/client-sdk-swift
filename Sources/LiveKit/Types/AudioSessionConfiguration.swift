@@ -38,13 +38,15 @@ public extension AudioSessionConfiguration {
     private static let playAndRecordOptions: AVAudioSession.CategoryOptions = [.mixWithOthers, .allowBluetooth, .allowBluetoothA2DP, .allowAirPlay]
     #endif
 
+    //IMPORTANT-CHANGED-VIKAS
     static let playAndRecordSpeaker = AudioSessionConfiguration(category: .playAndRecord,
                                                                 categoryOptions: playAndRecordOptions,
-                                                                mode: .videoChat)
+                                                                mode: .default)
 
+    //IMPORTANT-CHANGED-VIKAS
     static let playAndRecordReceiver = AudioSessionConfiguration(category: .playAndRecord,
                                                                  categoryOptions: playAndRecordOptions,
-                                                                 mode: .voiceChat)
+                                                                 mode: .default)
 }
 
 @objc

@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "../../.."
+		},
+		{
+			"path": "../../../../LightTwistiOSCameraApp"
+		},
+		{
+			"path": "../../../../LTInteractiveSDK"
+		},
+		{
+			"path": "../../../../../Downloads/LiveKitWebRTC 2.xcframework"
+		}
+	]
+}
