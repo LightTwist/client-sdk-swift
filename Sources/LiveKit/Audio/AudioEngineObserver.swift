@@ -18,7 +18,8 @@ import AVFAudio
 
 internal import LiveKitWebRTC
 
-public let AudioEngineInputMixerNodeKey = kLKRTCAudioEngineInputMixerNodeKey
+//IMPORTANT-CHANGED-VIKAS
+public let AudioEngineInputMixerNodeKey = kRTCAudioEngineInputMixerNodeKey
 
 /// Do not retain the engine object.
 public protocol AudioEngineObserver: NextInvokable, Sendable {

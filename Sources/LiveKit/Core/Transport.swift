@@ -150,7 +150,8 @@ actor Transport: NSObject, Loggable {
         var constraints = [String: String]()
         if iceRestart {
             log("Restarting ICE...")
-            constraints[kLKRTCMediaConstraintsIceRestart] = kLKRTCMediaConstraintsValueTrue
+            //IMPORTANT-CHANGED-VIKAS
+            constraints[kRTCMediaConstraintsIceRestart] = kRTCMediaConstraintsValueTrue
             _isRestartingIce = true
         }
 
